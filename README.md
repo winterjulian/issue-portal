@@ -36,3 +36,25 @@ Content-Type: application/json
 
 Die API antwortet mit HTTP 201 sowie der Vorgangsnummer `issueId` und dem Status `RECEIVED`.
 GitHub Actions führt die Integrationstests mit PostgreSQL aus.
+
+## Übergabe lokal ausprobieren
+
+Starte das Backend mit aktivierter Demo-Übergabe. In PowerShell geht das so:
+
+```powershell
+mvn spring-boot:run "-Dspring-boot.run.arguments=--issue-portal.handoff.demo-enabled=true"
+```
+
+Der Demo-Adapter verarbeitet auch bereits gespeicherte Aufträge und erzeugt aus der
+Auftrags-ID eine wiederholbare Ticketnummer. Das Portal speichert die Nummer und
+den Übergabezeitpunkt in PostgreSQL. Die HTTP-Antwort beim Eingang bleibt `RECEIVED`.
+
+```sql
+SELECT issue_id, ticket_reference, delivered_at
+FROM handoff_job
+ORDER BY created_at DESC;
+```
+
+Der Worker verarbeitet jeweils einen fälligen Auftrag. Meldet der Adapter eine
+vorübergehende Nichtverfügbarkeit, bleibt der Auftrag offen und wird frühestens
+nach 30 Sekunden erneut versucht.
