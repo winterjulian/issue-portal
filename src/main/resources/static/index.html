@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="de">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Mängelportal</title>
+    <link rel="stylesheet" href="portal.css">
+    <script src="portal.js" defer></script>
+</head>
+<body>
+    <header class="masthead">
+        <div class="page-width">
+            <p class="environment">Lokale Demo</p>
+            <h1>Mängelportal</h1>
+        </div>
+    </header>
+    <main class="page-width panels">
+        <section class="panel" aria-labelledby="report-title">
+            <h2 id="report-title">Mangel melden</h2>
+            <p class="hint">Verwende für die Demo fiktive Angaben.</p>
+            <form id="report-form">
+                <label for="unit-reference">Wohnungsreferenz</label>
+                <input id="unit-reference" name="unitReference" placeholder="z. B. DEMO-12"
+                       maxlength="100" required>
+
+                <label for="description">Beschreibung</label>
+                <textarea id="description" name="description" rows="5"
+                          maxlength="4000" required></textarea>
+
+                <button type="submit">Meldung absenden</button>
+            </form>
+            <p id="report-message" class="message" role="status"></p>
+        </section>
+
+        <section class="panel" aria-labelledby="lookup-title">
+            <h2 id="lookup-title">Status abfragen</h2>
+            <form id="lookup-form">
+                <label for="issue-id">Vorgangsnummer</label>
+                <input id="issue-id" name="issueId" autocomplete="off" spellcheck="false"
+                       maxlength="36" required>
+                <button type="submit" class="secondary">Status prüfen</button>
+            </form>
+            <p id="lookup-message" class="message" role="status"></p>
+        </section>
+    </main>
+</body>
+</html>

@@ -25,6 +25,9 @@ mvn verify
 mvn spring-boot:run
 ```
 
+Im Browser öffnest du das Mängelportal unter http://localhost:8080/. Dort
+kannst du eine Meldung absenden und ihren Status per Vorgangsnummer prüfen.
+
 Per HTTP lässt sich eine fiktive Meldung einreichen.
 
 ```http
