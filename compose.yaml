@@ -1,0 +1,14 @@
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: issue_portal
+      POSTGRES_USER: issue_portal
+      POSTGRES_PASSWORD: issue_portal
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - issue_portal_data:/var/lib/postgresql/data
+
+volumes:
+  issue_portal_data:

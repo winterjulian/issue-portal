@@ -1,0 +1,12 @@
+CREATE TABLE issue (
+    id UUID PRIMARY KEY,
+    unit_reference VARCHAR(100) NOT NULL,
+    description VARCHAR(4000) NOT NULL,
+    received_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE handoff_job (
+    id UUID PRIMARY KEY,
+    issue_id UUID NOT NULL UNIQUE REFERENCES issue (id),
+    created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
+);

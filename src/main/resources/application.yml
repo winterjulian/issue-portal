@@ -1,0 +1,5 @@
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/issue_portal}
+    username: ${DB_USER:issue_portal}
+    password: ${DB_PASSWORD:issue_portal}
