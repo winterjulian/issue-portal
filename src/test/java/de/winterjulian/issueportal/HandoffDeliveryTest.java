@@ -5,16 +5,22 @@ import java.util.UUID;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.context.TestConfiguration;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Primary;
 import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.transaction.annotation.Transactional;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 @SpringBootTest(properties = "issue-portal.handoff.demo-enabled=false")
+@AutoConfigureMockMvc
 @Transactional
 class HandoffDeliveryTest {
     @Autowired
@@ -29,6 +35,10 @@ class HandoffDeliveryTest {
     @Autowired
     private TestTickets tickets;
 
+    @Autowired
+    private MockMvc http;
+
+    private UUID issueId;
     private UUID jobId;
 
     @BeforeEach
@@ -36,17 +46,34 @@ class HandoffDeliveryTest {
         tickets.calls.clear();
         tickets.unavailable = false;
         database.update("UPDATE handoff_job SET next_attempt_at = 'infinity' WHERE delivered_at IS NULL");
-        UUID issueId = intake.receive("DEMO-12", "Water under the sink");
+        issueId = intake.receive("DEMO-12", "Water under the sink");
         jobId = database.queryForObject("SELECT id FROM handoff_job WHERE issue_id = ?", UUID.class, issueId);
     }
 
     @Test
-    void recordsTicketAndSkipsDeliveredJob() {
+    void recordsTicketAndSkipsDeliveredJob() throws Exception {
+        http.perform(get("/api/issues/{issueId}", issueId))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.issueId").value(issueId.toString()))
+                .andExpect(jsonPath("$.status").value("RECEIVED"))
+                .andExpect(jsonPath("$.ticketReference").doesNotExist());
+
         delivery.deliverNext();
         delivery.deliverNext();
 
         assertThat(tickets.calls).containsExactly(jobId);
         assertThat(storedTicket()).isEqualTo("TICKET-42");
+        http.perform(get("/api/issues/{issueId}", issueId))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.status").value("DELIVERED"))
+                .andExpect(jsonPath("$.ticketReference").value("TICKET-42"))
+                .andExpect(jsonPath("$.description").doesNotExist());
+    }
+
+    @Test
+    void returnsNotFoundForUnknownIssue() throws Exception {
+        http.perform(get("/api/issues/{issueId}", UUID.randomUUID()))
+                .andExpect(status().isNotFound());
     }
 
     @Test

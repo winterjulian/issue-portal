@@ -35,6 +35,10 @@ Content-Type: application/json
 ```
 
 Die API antwortet mit HTTP 201 sowie der Vorgangsnummer `issueId` und dem Status `RECEIVED`.
+Der `Location`-Header verweist auf `GET /api/issues/{issueId}`. Die Statusabfrage
+liefert `RECEIVED`, solange der Auftrag offen ist, oder `DELIVERED` mit der
+`ticketReference` nach der Übergabe. Für eine unbekannte Vorgangsnummer liefert
+sie HTTP 404. Die Statusabfrage ist Teil der lokalen Demo.
 GitHub Actions führt die Integrationstests mit PostgreSQL aus.
 
 ## Übergabe lokal ausprobieren
