@@ -7,6 +7,11 @@ services:
       POSTGRES_PASSWORD: issue_portal
     ports:
       - "127.0.0.1:5432:5432"
+    healthcheck:
+      test: ['CMD', 'pg_isready', '-U', 'issue_portal', '-d', 'issue_portal']
+      interval: 5s
+      timeout: 5s
+      retries: 10
     volumes:
       - issue_portal_data:/var/lib/postgresql/data
 
