@@ -17,7 +17,21 @@ Die Demo arbeitet mit erfundenen Wohnungsreferenzen und Meldungen. Für einen ö
 
 ## Lokal starten
 
-Voraussetzungen sind ein JDK ab 21, Maven und Docker Compose.
+Für die vollständige Demo genügt Docker Desktop. Führe im Projektordner aus:
+
+```sh
+docker compose --profile demo up -d --build
+```
+
+Warte auf `Started IssuePortalApplication` in `docker compose logs -f portal`
+und öffne http://localhost:8080/. Die Demo-Übergabe ist dabei aktiv. Falls
+noch eine lokal gestartete Anwendung Port 8080 belegt, beende sie zuerst.
+Mit `docker compose --profile demo stop` stoppst du die Demo. Die Meldungen
+bleiben im PostgreSQL-Volume gespeichert.
+
+### Entwicklung mit lokalem Maven
+
+Für diesen Start brauchst du zusätzlich Maven und ein JDK ab 21.
 
 ```sh
 docker compose up -d --wait db

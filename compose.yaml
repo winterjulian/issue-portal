@@ -1,4 +1,18 @@
 services:
+  portal:
+    profiles: [demo]
+    build: .
+    command: ["--issue-portal.handoff.demo-enabled=true"]
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/issue_portal
+      DB_USER: issue_portal
+      DB_PASSWORD: issue_portal
+    ports:
+      - "127.0.0.1:8080:8080"
+
   db:
     image: postgres:17
     environment:
