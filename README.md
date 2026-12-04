@@ -27,6 +27,8 @@ mvn spring-boot:run
 
 Im Browser öffnest du das Mängelportal unter http://localhost:8080/. Dort
 kannst du eine Meldung absenden und ihren Status per Vorgangsnummer prüfen.
+Nach dem Absenden zeigt das Portal den aktuellen Status und einen Direktlink.
+Beim erneuten Öffnen des Links fragt es den Status des Vorgangs automatisch ab.
 
 Per HTTP lässt sich eine fiktive Meldung einreichen.
 
